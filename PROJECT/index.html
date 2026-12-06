@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jobro - work, your way</title>
+  <style>
+    body {
+      margin: 0;
+      background-color: #f7f5ef;
+      color: #24231f;
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.5;
+    }
+
+    .page {
+      width: 90%;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px solid #e3e0d7;
+    }
+
+    .brand img {
+      display: block;
+      width: 110px;
+      height: 44px;
+      object-fit: contain;
+    }
+
+    .navigation {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    button {
+      padding: 11px 16px;
+      border: 1px solid #24231f;
+      border-radius: 24px;
+      background-color: #24231f;
+      color: #fffefa;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #4a4841;
+    }
+
+    .navigation button {
+      border-color: transparent;
+      background-color: transparent;
+      color: #68665f;
+    }
+
+    .navigation button.active,
+    .navigation button:hover {
+      background-color: #eae8df;
+      color: #24231f;
+    }
+
+    .account-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .account-link {
+      padding: 10px 14px;
+      border: 1px solid #d7d4ca;
+      border-radius: 24px;
+      color: #24231f;
+      font-size: 14px;
+      text-decoration: none;
+    }
+
+    .account-link:hover {
+      background-color: #efede5;
+    }
+
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      margin: 28px 0;
+      padding: 36px;
+      border-radius: 22px;
+      background-color: #cbd7c4;
+    }
+
+    .hero-copy {
+      max-width: 620px;
+    }
+
+    .eyebrow {
+      color: #475744;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 8px 0;
+      font-size: 50px;
+      line-height: 1.05;
+    }
+
+    .hero p {
+      color: #50594c;
+    }
+
+    .search-panel {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px;
+      border: 1px solid #e3e0d7;
+      border-radius: 16px;
+      background-color: #fffefa;
+    }
+
+    .search-panel input,
+    .search-panel select {
+      flex: 1;
+      min-width: 170px;
+      padding: 13px;
+      border: 1px solid #e3e0d7;
+      border-radius: 10px;
+      background-color: #f7f5ef;
+      color: #24231f;
+      font-size: 14px;
+    }
+
+    .content {
+      padding: 30px 0 60px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 15px;
+      margin-bottom: 16px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: 26px;
+    }
+
+    .section-heading p {
+      margin: 4px 0 0;
+      color: #77756e;
+    }
+
+    .content-layout {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    .job-list {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .job-card,
+    .application-card {
+      margin-bottom: 12px;
+      padding: 20px;
+      border: 1px solid #e3e0d7;
+      border-radius: 16px;
+      background-color: #fffefa;
+    }
+
+    .job-card-top,
+    .job-card-bottom,
+    .application-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .job-card h3,
+    .application-card h3 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .company-name,
+    .application-card p {
+      margin: 3px 0 0;
+      color: #77756e;
+      font-size: 14px;
+    }
+
+    .job-description {
+      margin: 16px 0;
+      color: #65635c;
+    }
+
+    .job-details {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .job-details span {
+      padding: 5px 10px;
+      border-radius: 15px;
+      background-color: #efede5;
+      color: #5e5c54;
+      font-size: 12px;
+    }
+
+    .job-card-bottom {
+      margin-top: 16px;
+      padding-top: 13px;
+      border-top: 1px solid #efede7;
+    }
+
+    .job-card-bottom p {
+      margin: 0;
+      color: #77756e;
+      font-size: 13px;
+    }
+
+    .save-button,
+    .cancel-button {
+      border-color: #d7d4ca;
+      background-color: transparent;
+      color: #24231f;
+    }
+
+    .save-button:hover,
+    .cancel-button:hover {
+      background-color: #efede5;
+    }
+
+    .side-card {
+      width: 240px;
+      flex-shrink: 0;
+      padding: 20px;
+      border-radius: 16px;
+      background-color: #eeece4;
+    }
+
+    .side-card h3 {
+      margin-top: 0;
+    }
+
+    .side-card p,
+    .side-card span {
+      color: #68665f;
+      font-size: 14px;
+    }
+
+    .form-panel {
+      margin: 20px 0;
+      padding: 22px;
+      border: 1px solid #e3e0d7;
+      border-radius: 16px;
+      background-color: #fffefa;
+    }
+
+    .form-panel h2 {
+      margin-top: 0;
+    }
+
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .form-field {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 190px;
+    }
+
+    .form-field label {
+      color: #55534c;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      padding: 11px;
+      border: 1px solid #dcd9cf;
+      border-radius: 9px;
+      background-color: #fffefa;
+      font: inherit;
+    }
+
+    .form-field textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    #job-form-message {
+      margin: 12px 0 0;
+      font-size: 14px;
+    }
+
+    #job-form-message.success {
+      color: #475744;
+    }
+
+    #job-form-message.error {
+      color: #9c302a;
+    }
+
+    .form-buttons {
+      display: flex;
+      gap: 8px;
+      margin-top: 15px;
+    }
+
+    .empty-message {
+      padding: 28px;
+      border: 1px dashed #d4d0c5;
+      border-radius: 15px;
+      color: #77756e;
+      text-align: center;
+    }
+
+    .empty-message h3 {
+      margin: 0 0 5px;
+      color: #24231f;
+    }
+
+    .status-select {
+      padding: 9px;
+      border: 1px solid #dcd9cf;
+      border-radius: 8px;
+      background-color: #fffefa;
+    }
+
+    .status-label {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      color: #68665f;
+      font-size: 12px;
+    }
+
+    .footer-note {
+      margin-top: 22px;
+      color: #88867f;
+      font-size: 12px;
+    }
+
+    @media (max-width: 700px) {
+      .page {
+        width: 92%;
+      }
+
+      .topbar {
+        flex-wrap: wrap;
+      }
+
+      .navigation {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+      }
+
+      .hero {
+        padding: 26px;
+      }
+
+      h1 {
+        font-size: 40px;
+      }
+
+      .content-layout {
+        flex-direction: column;
+      }
+
+      .side-card {
+        width: auto;
+      }
+
+      .application-card {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="#" id="home-link" aria-label="Jobro home">
+        <img src="Jobro.png" alt="Jobro">
+      </a>
+      <nav class="navigation">
+        <button class="active" type="button" id="jobs-button">Explore</button>
+        <button type="button" id="saved-button">Saved</button>
+        <button type="button" id="applications-button">Applications</button>
+      </nav>
+      <div class="account-actions">
+        <a class="account-link" href="login.html">Log in</a>
+        <a class="account-link" href="signup.html">Employer sign up</a>
+        <button type="button" id="show-job-form">Post a job</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">A little less hustle, a little more fit</p>
+          <h1>Find work that<br>works for you.</h1>
+          <p>Good work starts with a good fit. Take your time, explore thoughtful opportunities, and find your next thing.</p>
+          <button type="button" id="explore-button">Explore open roles</button>
+        </div>
+      </section>
+
+      <section class="search-panel" id="search-panel">
+        <input type="text" id="search-input" placeholder="Job title or company" aria-label="Search by job title or company">
+        <select id="type-filter" aria-label="Filter by job type">
+          <option value="">All job types</option>
+          <option value="Full-time">Full-time</option>
+          <option value="Part-time">Part-time</option>
+          <option value="Contract">Contract</option>
+          <option value="Internship">Internship</option>
+          <option value="Freelance">Freelance</option>
+        </select>
+        <select id="location-filter" aria-label="Filter by location">
+          <option value="">All locations</option>
+        </select>
+        <button type="button" id="search-button">Find a job</button>
+      </section>
+
+      <section class="form-panel" id="job-form-panel" style="display: none;">
+        <h2>Share an opportunity</h2>
+        <form id="job-form">
+          <div class="form-row">
+            <div class="form-field">
+              <label for="job-title">Job title</label>
+              <input id="job-title" type="text" required>
+            </div>
+            <div class="form-field">
+              <label for="job-company">Company</label>
+              <input id="job-company" type="text" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="job-location">Location</label>
+              <input id="job-location" type="text" required>
+            </div>
+            <div class="form-field">
+              <label for="job-type">Job type</label>
+              <select id="job-type" required>
+                <option value="">Choose a type</option>
+                <option>Full-time</option>
+                <option>Part-time</option>
+                <option>Contract</option>
+                <option>Internship</option>
+                <option>Freelance</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="job-salary">Salary / pay</label>
+              <input id="job-salary" type="text">
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="job-description">About the role</label>
+            <textarea id="job-description" required></textarea>
+          </div>
+          <div class="form-buttons">
+            <button type="submit">Publish listing</button>
+            <button class="cancel-button" type="button" id="cancel-job-form">Cancel</button>
+          </div>
+          <p id="job-form-message" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="form-panel" id="application-form-panel" style="display: none;">
+        <h2>Apply for this role</h2>
+        <p id="application-job-name"></p>
+        <form id="application-form">
+          <div class="form-row">
+            <div class="form-field">
+              <label for="applicant-name">Your name</label>
+              <input id="applicant-name" type="text" required>
+            </div>
+            <div class="form-field">
+              <label for="applicant-email">Email</label>
+              <input id="applicant-email" type="email" required>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="applicant-note">Note</label>
+            <textarea id="applicant-note"></textarea>
+          </div>
+          <div class="form-buttons">
+            <button type="submit">Save application</button>
+            <button class="cancel-button" type="button" id="cancel-application">Cancel</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="content">
+        <div class="section-heading">
+          <div>
+            <h2 id="list-heading">A few good openings</h2>
+            <p id="list-subheading">Take a look around. Your next chapter might be here.</p>
+          </div>
+          <p id="result-count"></p>
+        </div>
+        <div class="content-layout">
+          <div class="job-list" id="job-list"></div>
+          <aside class="side-card" id="side-card">
+            <h3>A calmer way to find your next role.</h3>
+            <p>Browse at your own pace. Save the ones you like and keep your applications together in one place.</p>
+            <p>Open opportunities: <strong id="open-count">0</strong></p>
+            <p>Saved for later: <strong id="saved-count">0</strong></p>
+          </aside>
+        </div>
+        <p class="footer-note">Job listings are stored in Firestore. Favorites and application tracking are saved only in this browser; applications are not sent to employers.</p>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
